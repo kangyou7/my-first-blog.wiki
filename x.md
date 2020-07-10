@@ -1,0 +1,19 @@
+[모바일회원가입]
+1. push 등록시, 발행되는 registration_id를 별도 테이블(tableX)로, 회원정보에 입력.(tableX: mbr_no, registration_id)
+2. 생체인증 추가되면, tableX에 서버에서 발급하는 secret를 저장.(tableX: mbr_no, registration_id, secret)
+   아래 lib를 사용해서, 64자리 sceret생성
+   SecretGenerator secretGenerator = new DefaultSecretGenerator(64);
+   String secret = secretGenerator.genterate();
+
+  - sever otp lib :  https://github.com/samdjstevens/java-totp 
+  
+*registration_id는 app에 저장됨.
+
+
+[생체인증 로그인]
+1.생체인증이 정상이면, app에서 registration_id로 I/F서버를 통해서 tableX에서 scret를 가져온다 
+2.app에서 secret을 가지고 6자리 otp 숫자를 생성한다. 아래 lib로 otp생성
+ - ios otp lib : https://github.com/mattrubin/OneTimePassword
+ - android otp lib: https://github.com/samdjstevens/java-totp 
+3.app에서 registration_id,otp를 I/F서버로 보내면, I/F서버의 인증모듈에서 otp를 인증한다.
+4.otp가 인증되면, registration_id로 mbr_no를 찾고, mbr_no를 통해서 로그인을 진행한다.
