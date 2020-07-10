@@ -15,5 +15,7 @@
 2.app에서 secret을 가지고 6자리 otp 숫자를 생성한다. 아래 lib로 otp생성
  - ios otp lib : https://github.com/mattrubin/OneTimePassword
  - android otp lib: https://github.com/samdjstevens/java-totp 
-3.app에서 registration_id,otp를 I/F서버로 보내면, I/F서버의 인증모듈에서 otp를 인증한다.
+3.app에서 registration_id,otp를 I/F서버로 보내면, 
+  app에서 보내온 otp와 I/F서버에서 app에서 보내온 registration_id로 tableX에서 secret를 가져와서, 서버 otp를 생성한다.
+  client otp와 server otp가 동일하면, 인증성공이고 틀리면 인증실패.
 4.otp가 인증되면, registration_id로 mbr_no를 찾고, mbr_no를 통해서 로그인을 진행한다.
