@@ -1,4 +1,5 @@
-[모바일회원가입]
+
+[모바일회원가입 또는 로그인후 생체인증 추가]
 1. push 등록시, 발행되는 registration_id를 별도 테이블(tableX)로, 회원정보에 입력.(tableX: mbr_no, registration_id)
 2. 생체인증 추가되면, tableX에 서버에서 발급하는 secret를 저장.(tableX: mbr_no, registration_id, secret)
    아래 lib를 사용해서, 64자리 sceret생성
@@ -7,7 +8,9 @@
 
   - sever otp lib :  https://github.com/samdjstevens/java-totp 
   
-*registration_id는 app에 저장됨.
+*registration_id(구글,애플에서 발행하는 기기인증토큰)는 app에 저장한다. 앱이 삭제되면, registration_id로 삭제된다.
+앱 재설치시, push등록과정에서 새로 registration_id는 구글/애플에서 발행된다.
+생체인증은 로그인 후에 설정가능하며, 이 때 다시 mbr_no, registration_id로 tableX를 update한다.
 
 
 [생체인증 로그인]
