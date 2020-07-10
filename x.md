@@ -18,4 +18,5 @@
 3.app에서 registration_id,otp를 I/F서버로 보내면, 
   app에서 보내온 otp와 I/F서버에서 app에서 보내온 registration_id로 tableX에서 secret를 가져와서, 서버 otp를 생성한다.
   client otp와 server otp가 동일하면, 인증성공이고 틀리면 인증실패.
-4.otp가 인증되면, registration_id로 mbr_no를 찾고, mbr_no를 통해서 로그인을 진행한다.
+4.otp가 인증되면, I/F서버에서 새로 secret를 생성해서 registration_id로 찾아서 tableX에 update한다.(보안강화목적)
+5.otp가 인증되면, registration_id로 mbr_no를 찾고, mbr_no를 통해서 로그인을 진행한다.
