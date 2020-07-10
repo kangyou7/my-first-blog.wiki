@@ -15,8 +15,8 @@
 
 [생체인증 로그인]
 1.생체인증이 정상이면, app에서 registration_id로 I/F서버를 통해서 tableX에서 scret를 가져온다 
-2.app에서 secret을 가지고 6자리 otp 숫자를 생성한다. 아래 lib로 otp생성
- - ios otp lib : https://github.com/mattrubin/OneTimePassword
+2.app에서 secret을 가지고 6자리 otp 숫자를 생성한다.(timeinterval:30초, 숫자:6,알고리즘:sha1) 아래 lib로 otp생성
+ - ios otp lib : https://github.com/lachlanbell/SwiftOTP
  - android otp lib: https://github.com/samdjstevens/java-totp 
 3.app에서 registration_id,otp를 I/F서버로 보내면, 
   app에서 보내온 otp와 I/F서버에서 app에서 보내온 registration_id로 tableX에서 secret를 가져와서, 서버 otp를 생성한다.
